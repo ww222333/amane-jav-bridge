@@ -1,0 +1,14 @@
+# 飞牛直接粘贴这份即可（从 Git 拉代码构建，不必先 clone）
+services:
+  amane-jav-bridge:
+    build:
+      context: https://github.com/ww222333/amane-jav-bridge.git#master
+      args:
+        BASE_IMAGE: docker.m.daocloud.io/library/python:3.12-slim
+    container_name: amane-jav-bridge
+    ports:
+      - "8787:8787"
+    environment:
+      AMANE_URL: "http://192.168.1.4:8000"
+      AMANE_TOKEN: "KV02tnYxbOpuD25PpmhWkoqUCs_iGvZ8aq3_F7uN-3Y"
+    restart: unless-stopped
