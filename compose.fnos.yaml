@@ -6,7 +6,13 @@ services:
     ports:
       - "8787:8787"
     environment:
-      AMANE_URL: "http://192.168.1.4:8000"
-      AMANE_TOKEN: "KV02tnYxbOpuD25PpmhWkoqUCs_iGvZ8aq3_F7uN-3Y"
+      # 挂载的 Amane 数据目录（内含 amane.db）
+      AMANE_DATA_DIR: /amane-data
+      # 拼封面绝对地址用（Amane 对外访问地址）
+      AMANE_PUBLIC_URL: "http://192.168.1.4:8000"
+      # 可空：不填则自动读 /amane-data/image_token
       AMANE_IMAGE_TOKEN: ""
+    volumes:
+      # 改成你飞牛上 Amane 的实际 data 目录
+      - /vol5/1000/docker/amane/data:/amane-data:ro
     restart: unless-stopped

@@ -8,7 +8,9 @@
     ports:
       - "8787:8787"
     environment:
-      AMANE_URL: "http://192.168.1.4:8000"
-      AMANE_TOKEN: ""
+      AMANE_DATA_DIR: /amane-data
+      AMANE_PUBLIC_URL: "http://192.168.1.4:8000"
       AMANE_IMAGE_TOKEN: ""
+    volumes:
+      - ./amane-data:/amane-data:ro
     restart: unless-stopped

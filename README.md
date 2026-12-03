@@ -1,10 +1,12 @@
 # amane-jav-bridge
 
-把 Amane 片库转成自定义资料源可用的 `/amane/{code}.json`。
+只读挂载 Amane 的 `amane.db`，对外提供自定义资料源接口：
 
-返回字段含 `cover` / `poster` / `thumb`（绝对 URL）。本地资源图需配置 `AMANE_IMAGE_TOKEN`，否则外站拉图可能 401。
+`GET /amane/{code}.json`
 
-## 飞牛
+不再走 Amane HTTP API / Bearer Token。改字段映射时看返回 JSON 或 `/amane/fields`。
+
+## 飞牛 compose
 
 ```yaml
 services:
@@ -15,10 +17,18 @@ services:
     ports:
       - "8787:8787"
     environment:
-      AMANE_URL: "http://192.168.1.4:8000"
-      AMANE_TOKEN: "你的API Token"
-      AMANE_IMAGE_TOKEN: "你的图片 Token"
+      AMANE_DATA_DIR: /amane-data
+      AMANE_PUBLIC_URL: "http://192.168.1.4:8000"
+      AMANE_IMAGE_TOKEN: ""
+    volumes:
+      - /你的Amane数据目录:/amane-data:ro
     restart: unless-stopped
 ```
 
-自定义资料源：`cover` → `cover`，`poster` → `poster`。
+`AMANE_IMAGE_TOKEN` 留空会读 `/amane-data/image_token`。封面 URL 依赖 `AMANE_PUBLIC_URL`。
+
+试查：
+
+- `http://飞牛IP:8787/health`
+- `http://飞牛IP:8787/amane/fields`
+- `http://飞牛IP:8787/amane/SSIS-308.json`
