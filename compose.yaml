@@ -1,7 +1,7 @@
-﻿# 椋炵墰鍙斁杩欎竴浠藉嵆鍙細浠?Git 鎷変唬鐮佹瀯寤猴紙闅愮鍙啓鍦ㄦ湰鏂囦欢锛?services:
+﻿services:
   amane-jav-bridge:
     build:
-      context: https://github.com/ww222333/amane-jav-bridge.git#master
+      context: .
       args:
         BASE_IMAGE: docker.m.daocloud.io/library/python:3.12-slim
     container_name: amane-jav-bridge
@@ -10,4 +10,5 @@
     environment:
       AMANE_URL: "http://192.168.1.4:8000"
       AMANE_TOKEN: ""
+      AMANE_IMAGE_TOKEN: ""
     restart: unless-stopped

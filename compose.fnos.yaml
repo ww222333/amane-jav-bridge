@@ -1,4 +1,3 @@
-# 飞牛直接粘贴（和 jav-pilot 一样：拉现成镜像，不现场编译）
 services:
   amane-jav-bridge:
     image: ghcr.io/ww222333/amane-jav-bridge:latest
@@ -9,4 +8,5 @@ services:
     environment:
       AMANE_URL: "http://192.168.1.4:8000"
       AMANE_TOKEN: "KV02tnYxbOpuD25PpmhWkoqUCs_iGvZ8aq3_F7uN-3Y"
+      AMANE_IMAGE_TOKEN: ""
     restart: unless-stopped
