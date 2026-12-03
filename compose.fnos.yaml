@@ -1,10 +1,8 @@
-# 飞牛直接粘贴这份即可（从 Git 拉代码构建，不必先 clone）
+# 飞牛直接粘贴（和 jav-pilot 一样：拉现成镜像，不现场编译）
 services:
   amane-jav-bridge:
-    build:
-      context: https://github.com/ww222333/amane-jav-bridge.git#master
-      args:
-        BASE_IMAGE: docker.m.daocloud.io/library/python:3.12-slim
+    image: ghcr.io/ww222333/amane-jav-bridge:latest
+    pull_policy: always
     container_name: amane-jav-bridge
     ports:
       - "8787:8787"
