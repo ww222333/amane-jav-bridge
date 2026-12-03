@@ -1,0 +1,14 @@
+services:
+  amane-jav-bridge:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: docker.m.daocloud.io/library/python:3.12-slim
+    container_name: amane-jav-bridge
+    ports:
+      - "8787:8787"
+    environment:
+      # 飞牛本机改这两行，不要提交带 Token 的 compose
+      AMANE_URL: "http://192.168.1.4:8000"
+      AMANE_TOKEN: ""
+    restart: unless-stopped

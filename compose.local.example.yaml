@@ -1,0 +1,6 @@
+# 复制为 compose.override.yaml 在飞牛填写 Token（该文件已加入 .gitignore）
+services:
+  amane-jav-bridge:
+    environment:
+      AMANE_URL: "http://192.168.1.4:8000"
+      AMANE_TOKEN: "在这里填Token"
