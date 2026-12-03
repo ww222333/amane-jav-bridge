@@ -1,14 +1,13 @@
-services:
+﻿# 椋炵墰鍙斁杩欎竴浠藉嵆鍙細浠?Git 鎷変唬鐮佹瀯寤猴紙闅愮鍙啓鍦ㄦ湰鏂囦欢锛?services:
   amane-jav-bridge:
     build:
-      context: .
+      context: https://github.com/ww222333/amane-jav-bridge.git#master
       args:
         BASE_IMAGE: docker.m.daocloud.io/library/python:3.12-slim
     container_name: amane-jav-bridge
     ports:
       - "8787:8787"
     environment:
-      # 飞牛本机改这两行，不要提交带 Token 的 compose
       AMANE_URL: "http://192.168.1.4:8000"
       AMANE_TOKEN: ""
     restart: unless-stopped
